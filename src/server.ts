@@ -1,0 +1,24 @@
+import "dotenv/config";
+import app from "./app.js";
+import CreateDebug from "debug";
+const debug = CreateDebug("hooklab:server");
+const debugDB = CreateDebug("hooklab:databse");
+import db from "./config/database.js";
+
+const PORT = process.env.PORT || 3000;
+
+async function startServer() {
+  try {
+    await db.authenticate();
+    await db.sync();
+    debugDB("connected to database");
+    app.listen(PORT, () => {
+      debug(`Server listening on port ${PORT}`);
+    });
+  } catch (err) {
+    console.error(err);
+    process.exit(1);
+  }
+}
+
+startServer();
