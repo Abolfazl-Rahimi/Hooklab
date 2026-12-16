@@ -4,6 +4,6 @@ import healthRouter from "./health.js";
 import authRouter from "./auth.js";
 
 router.use("/health", healthRouter);
-router.use("auth", authRouter);
+router.use("/auth", authRouter);
 
 export default router;

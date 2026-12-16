@@ -1,5 +1,5 @@
 import db from "../config/database.js";
-import { DataTypes, UUIDV4, Model } from "sequelize";
+import { DataTypes, UUIDV4, Model, Optional } from "sequelize";
 import bcrypt from "bcrypt";
 interface UserAttributes {
   username: string;
@@ -7,7 +7,11 @@ interface UserAttributes {
   email: string;
   password: string;
 }
-interface UserInstance extends Model<UserAttributes>, UserAttributes {}
+
+interface UserCreationAttributes extends Optional<UserAttributes, "id"> {}
+
+interface UserInstance
+  extends Model<UserAttributes, UserCreationAttributes>, UserAttributes {}
 const User = db.define<UserInstance>(
   "User",
   {
