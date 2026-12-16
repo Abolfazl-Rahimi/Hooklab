@@ -7,7 +7,7 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import dotenv from "dotenv";
 dotenv.config();
-const jwtKey = process.env.JWT_PRIVATE_KEY;
+const jwtKey = process.env.JWT_SECRET_KEY;
 if (!jwtKey) {
   throw new Error("JWT_PRIVATE_KEY is missing");
 }

@@ -5,5 +5,6 @@ import authRouter from "./auth.js";
 
 router.use("/health", healthRouter);
 router.use("/auth", authRouter);
+// router.use("/endpoint",)
 
 export default router;

@@ -2,7 +2,7 @@ import type { Response, Request, NextFunction } from "express";
 import { Model, ModelStatic } from "sequelize";
 type ControllerModels = {
   User?: ModelStatic<Model>;
-  EndPoint?: ModelStatic<Model>;
+  Endpoint?: ModelStatic<Model>;
   WebhookRequest?: ModelStatic<Model>;
 };
 import { validationResult } from "express-validator";

@@ -4,10 +4,12 @@ import CreateDebug from "debug";
 const debug = CreateDebug("hooklab:server");
 const debugDB = CreateDebug("hooklab:databse");
 import db from "./config/database.js";
+import setupassociation from "./config/associations.js";
 const PORT = process.env.PORT || 3000;
 async function startServer() {
     try {
         await db.authenticate();
+        setupassociation();
         await db.sync();
         debugDB("connected to database");
         app.listen(PORT, () => {
