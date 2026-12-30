@@ -2,6 +2,7 @@ import BaseController from "./base.controller.js";
 import Webhook from "../models/webhook.model.js";
 import Endpoint from "../models/endpoint.model.js";
 import { Op } from "sequelize";
+import AppError from "../utils/app-error.js";
 export default new (class extends BaseController {
     constructor() {
         super({ Endpoint, Webhook });
@@ -22,12 +23,7 @@ export default new (class extends BaseController {
             method = rawMethod.toUpperCase();
             const allowedMethods = ["GET", "POST", "PUT", "PATCH", "DELETE"];
             if (!allowedMethods.includes(method)) {
-                return this.response({
-                    res,
-                    status: "failed",
-                    code: 400,
-                    message: "unsupported method",
-                });
+                throw new AppError("not found", 404);
             }
         }
         //endpoint

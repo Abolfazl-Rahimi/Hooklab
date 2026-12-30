@@ -3,6 +3,7 @@ import Webhook from "../models/webhook.model.js";
 import Endpoint from "../models/endpoint.model.js";
 import { Request, Response } from "express";
 import { Op } from "sequelize";
+import AppError from "../utils/app-error.js";
 
 export default new (class extends BaseController<{
   Webhook: typeof Webhook;

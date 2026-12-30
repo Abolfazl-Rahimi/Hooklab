@@ -5,6 +5,7 @@ const debug = CreateDebug("hooklab:server");
 const debugDB = CreateDebug("hooklab:databse");
 import db from "./config/database.js";
 import setupassociation from "./config/associations.js";
+import logging from "./config/logging.js";
 const PORT = process.env.PORT;
 async function startServer() {
     try {
@@ -15,6 +16,7 @@ async function startServer() {
         app.listen(PORT, () => {
             debug(`Server listening on port ${PORT}`);
         });
+        logging();
     }
     catch (err) {
         console.error(err);
