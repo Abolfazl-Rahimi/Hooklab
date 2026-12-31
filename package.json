@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc",
     "start": "SET DEBUG=hooklab:* && node dist/server.js",
-    "dev": "tsc && SET DEBUG=hooklab:* && node dist/server.js"
+    "dev": "tsc && SET DEBUG=hooklab:* && nodemon dist/server.js"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +22,7 @@
     "jsonwebtoken": "^9.0.3",
     "lodash": "^4.18.1",
     "mysql2": "^3.27.0",
+    "nodemon": "^3.1.15",
     "sequelize": "^6.37.8",
     "typescript": "^7.0.2",
     "winston": "^3.19.0"

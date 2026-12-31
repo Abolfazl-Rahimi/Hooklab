@@ -13,17 +13,12 @@ export default new (class extends BaseController {
         let method;
         if (rawMethod !== undefined) {
             if (typeof rawMethod !== "string") {
-                return this.response({
-                    res,
-                    code: 400,
-                    message: "invalid method",
-                    status: "failed",
-                });
+                throw new AppError("invalid method", 400);
             }
             method = rawMethod.toUpperCase();
             const allowedMethods = ["GET", "POST", "PUT", "PATCH", "DELETE"];
             if (!allowedMethods.includes(method)) {
-                throw new AppError("not found", 404);
+                throw new AppError("unsupported method", 400);
             }
         }
         //endpoint
@@ -85,12 +80,7 @@ export default new (class extends BaseController {
             ],
         });
         if (!request) {
-            return this.response({
-                res,
-                status: "failed",
-                message: "request not found!",
-                code: 404,
-            });
+            throw new AppError("request not found", 404);
         }
         this.response({
             res,

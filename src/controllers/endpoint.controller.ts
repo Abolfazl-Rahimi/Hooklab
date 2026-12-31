@@ -5,7 +5,7 @@ import Webhook from "../models/webhook.model.js";
 import { Request, Response } from "express";
 import type { CreateEndpoint } from "../interfaces/endpoint.interface.js";
 import _ from "lodash";
-import "dotenv/config";
+import AppError from "../utils/app-error.js";
 
 export default new (class extends BaseController<{
   User: typeof User;
@@ -18,12 +18,7 @@ export default new (class extends BaseController<{
   async create(req: Request, res: Response) {
     const endpointName = req.body.name;
     if (!endpointName) {
-      return this.response({
-        res,
-        code: 400,
-        status: "failed",
-        message: "you must give your endpoint a name",
-      });
+      throw new AppError("You must give your endpoint a name", 400);
     }
     const endpoint: CreateEndpoint = {
       name: endpointName,
@@ -46,12 +41,7 @@ export default new (class extends BaseController<{
       },
     });
     if (!endpoint) {
-      return this.response({
-        res,
-        code: 404,
-        status: "failed",
-        message: "endpoint not found",
-      });
+      throw new AppError("endpoint not found", 404);
     }
     await endpoint.destroy();
     return this.response({
@@ -67,12 +57,7 @@ export default new (class extends BaseController<{
       },
     });
     if (!endpoint) {
-      return this.response({
-        res,
-        status: "failed",
-        code: 404,
-        message: "endpoint not found",
-      });
+      throw new AppError("endpoint not found", 404);
     }
     const parsedLimit = Number(req.query.limit);
     const limit =

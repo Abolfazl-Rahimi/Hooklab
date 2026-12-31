@@ -2,11 +2,12 @@ import "dotenv/config";
 import app from "./app.js";
 import CreateDebug from "debug";
 const debug = CreateDebug("hooklab:server");
-const debugDB = CreateDebug("hooklab:databse");
+const debugDB = CreateDebug("hooklab:database");
 import db from "./config/database.js";
 import setupassociation from "./config/associations.js";
 import logging from "./config/logging.js";
 const PORT = process.env.PORT;
+logging();
 async function startServer() {
     try {
         await db.authenticate();
@@ -16,7 +17,6 @@ async function startServer() {
         app.listen(PORT, () => {
             debug(`Server listening on port ${PORT}`);
         });
-        logging();
     }
     catch (err) {
         console.error(err);

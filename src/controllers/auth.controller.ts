@@ -1,6 +1,6 @@
 import BaseController from "./base.controller.js";
 import User from "../models/user.model.js";
-import { Request, Response, NextFunction } from "express";
+import { Request, Response } from "express";
 import type { RegisterUser } from "../interfaces/user.interface.js";
 import _ from "lodash";
 import jwt from "jsonwebtoken";
@@ -9,33 +9,34 @@ import dotenv from "dotenv";
 dotenv.config();
 const jwtKey = process.env.JWT_SECRET_KEY;
 if (!jwtKey) {
-  throw new Error("JWT_PRIVATE_KEY is missing");
+  throw new Error("JWT_SECRET_KEY is missing");
 }
+import AppError from "../utils/app-error.js";
+import { Op } from "sequelize";
 
 export default new (class extends BaseController<{ User: typeof User }> {
   constructor() {
     super({ User });
   }
   async register(req: Request, res: Response) {
-    let user = await this.models.User.findOne({
+    const existingUser = await this.models.User.findOne({
       where: {
-        email: req.body.email,
+        [Op.or]: [{ email: req.body.email }, { username: req.body.username }],
       },
     });
-    if (user) {
-      return this.response({
-        res,
-        status: "failed",
-        message: "email already exist",
-        code: 400,
-      });
+    if (existingUser) {
+      if (existingUser.email === req.body.email) {
+        throw new AppError("email already exists", 409);
+      }
+      throw new AppError("username already exists", 409);
     }
+
     const userdata: RegisterUser = {
       username: req.body.username,
       email: req.body.email,
       password: req.body.password,
     };
-    user = await this.models.User.build(userdata);
+    const user = await this.models.User.build(userdata);
     await user.save();
     const token = jwt.sign({ id: user.id }, jwtKey, {
       expiresIn: "10d",
@@ -56,21 +57,11 @@ export default new (class extends BaseController<{ User: typeof User }> {
       },
     });
     if (!user) {
-      return this.response({
-        res,
-        status: "failed",
-        message: "user not found",
-        code: 404,
-      });
+      throw new AppError("invalid email or password", 401);
     }
     const isValid = await bcrypt.compare(req.body.password, user.password);
     if (!isValid) {
-      return this.response({
-        res,
-        status: "failed",
-        code: 400,
-        message: "invalid email or password",
-      });
+      throw new AppError("invalid email or password", 401);
     }
     const token = jwt.sign({ id: user.id }, jwtKey, {
       expiresIn: "10d",

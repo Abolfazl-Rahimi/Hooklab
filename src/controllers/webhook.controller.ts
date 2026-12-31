@@ -1,13 +1,13 @@
 import BaseController from "./base.controller.js";
-import UserModel from "../models/user.model.js";
 import EndpointModel from "../models/endpoint.model.js";
 import WebhookModel from "../models/webhook.model.js";
 import User from "../models/user.model.js";
 import { Request, Response } from "express";
 import type { CreateWebhookRequest } from "../interfaces/webhook.interface.js";
+import AppError from "../utils/app-error.js";
 
 export default new (class extends BaseController<{
-  User: typeof UserModel;
+  User: typeof User;
   Endpoint: typeof EndpointModel;
   Webhook: typeof WebhookModel;
 }> {
@@ -21,12 +21,7 @@ export default new (class extends BaseController<{
       },
     });
     if (!endpoint) {
-      return this.response({
-        res,
-        code: 404,
-        status: "failed",
-        message: "endpoint not found",
-      });
+      throw new AppError("endpoint not found", 404);
     }
 
     const reqData: CreateWebhookRequest = {
@@ -34,7 +29,7 @@ export default new (class extends BaseController<{
       method: req.method,
       headers: req.headers,
       query: req.query,
-      body: JSON.stringify(req.body),
+      body: JSON.stringify(req.body ?? null),
     };
     await this.models.Webhook.create(reqData);
 
